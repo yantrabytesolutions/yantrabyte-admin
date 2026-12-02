@@ -67,7 +67,7 @@ jobs:
           git checkout -B "$BRANCH"
           git add package.json package-lock.json
           git commit -m "chore(deps): weekly security & dependency update"
-          git push --force-with-lease origin "$BRANCH"
+          git push --force origin "$BRANCH"
 
           if ! gh pr view "$BRANCH" >/dev/null 2>&1; then
             gh pr create \
