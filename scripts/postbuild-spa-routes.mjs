@@ -8,6 +8,7 @@ const distDir = join(rootDir, 'dist');
 const indexFile = join(distDir, 'index.html');
 
 const routes = [
+  'admin',
   'about',
   'services',
   'industries',
