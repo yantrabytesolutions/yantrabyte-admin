@@ -429,7 +429,7 @@ export const InvoicePdfTemplate = forwardRef<HTMLDivElement, Props>(({
               fontSize: '11px',
               color: '#991b1b'
             }}>
-              <strong>Quotation Terms:</strong> This quotation is valid for <strong>{quoteValidityDays} days only</strong> from the date of issue. Advance payment required to confirm the order.
+              <strong>Quotation Terms:</strong> This quotation is valid for <strong>{quoteValidityDays} days only</strong> from the date of issue. {quoteAdvancePercent}% advance payment required to confirm the order.
             </div>
           )}
 
