@@ -125,8 +125,8 @@ export default function BillingSoftware({
   const [isRecurring, setIsRecurring] = useState(false);
   const [recurringInterval, setRecurringInterval] = useState('monthly');
   const [termsConditions, setTermsConditions] = useState('');
-  const quoteValidityDays = '2';
-  const quoteAdvancePercent = '85';
+  const quoteValidityDays = '4';
+  const quoteAdvancePercent = '90';
   const [warrantyMonths, setWarrantyMonths] = useState<number | ''>('');
   const [items, setItems] = useState<InvoiceItem[]>([]);
   const [companySignatureBase64, setCompanySignatureBase64] = useState<string | null>(null);
@@ -3239,8 +3239,8 @@ export default function BillingSoftware({
             created_at: new Date().toISOString()
           } as Invoice}
           companySignature={companySignatureBase64 || undefined}
-          quoteValidityDays={Number(quoteValidityDays) || 2}
-          quoteAdvancePercent={Number(quoteAdvancePercent) || 85}
+          quoteValidityDays={Number(quoteValidityDays) || 4}
+          quoteAdvancePercent={Number(quoteAdvancePercent) || 90}
         />
       </div>
 

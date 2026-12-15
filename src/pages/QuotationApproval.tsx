@@ -135,13 +135,13 @@ export function QuotationApproval() {
             {approvalResult === 'Approved' ? (
               <div className="text-left bg-black/20 p-6 md:p-8 rounded-xl border border-white/10 mt-8">
                 <p className="text-lg text-slate-300 mb-8 text-center">
-                  Thank you! Your approval has been recorded. To proceed with the service, please make an advance payment of <strong className="text-white">85%</strong> and the remaining balance at the time of delivery.
+                  Thank you! Your approval has been recorded. To proceed with the service, please make an advance payment of <strong className="text-white">90%</strong> and the remaining balance at the time of delivery.
                 </p>
                 <div className="flex flex-col md:flex-row gap-8 items-center justify-center">
                   <div className="flex-1 space-y-4 w-full">
                     <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4 text-center">
                       <p className="text-sm text-blue-300 uppercase tracking-wider mb-1">Advance Amount</p>
-                      <p className="text-3xl font-bold text-white">₹{(quotation.grand_total * 0.85).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</p>
+                      <p className="text-3xl font-bold text-white">₹{(quotation.grand_total * 0.90).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</p>
                     </div>
                     <div className="text-sm text-slate-300 space-y-2 p-4 bg-white/5 rounded-lg border border-white/5">
                       {!isAnanta ? (

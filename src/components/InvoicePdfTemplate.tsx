@@ -46,8 +46,8 @@ interface Props {
 export const InvoicePdfTemplate = forwardRef<HTMLDivElement, Props>(({ 
   invoice, 
   companySignature: _companySignature,
-  quoteValidityDays = 2,
-  quoteAdvancePercent = 85,
+  quoteValidityDays = 4,
+  quoteAdvancePercent = 90,
   brand = 'yantrabyte'
 }, ref) => {
   const items: InvoiceItem[] = Array.isArray(invoice.items) ? invoice.items : [];
@@ -279,13 +279,13 @@ export const InvoicePdfTemplate = forwardRef<HTMLDivElement, Props>(({
                 <span style={{ color: '#64748b' }}>{isQuotation ? 'Valid Until: ' : 'Payment Due Date: '}</span>
                 <span style={{ fontWeight: '700', color: '#0f172a' }}>
                   {isQuotation 
-                    ? `${paymentDueDate} (2 Days Only)` 
+                    ? `${paymentDueDate} (${quoteValidityDays} Days Only)` 
                     : paymentDueDate}
                 </span>
               </div>
               {isQuotation && (
                 <div style={{ marginTop: '4px', fontSize: '11px', color: '#dc2626', fontWeight: '700' }}>
-                  ⚠️ Valid for 2 days only
+                  ⚠️ Valid for {quoteValidityDays} days only
                 </div>
               )}
             </div>
@@ -429,7 +429,7 @@ export const InvoicePdfTemplate = forwardRef<HTMLDivElement, Props>(({
               fontSize: '11px',
               color: '#991b1b'
             }}>
-              <strong>Quotation Terms:</strong> This quotation is valid for <strong>2 days only</strong> from the date of issue. Advance payment required to confirm the order.
+              <strong>Quotation Terms:</strong> This quotation is valid for <strong>{quoteValidityDays} days only</strong> from the date of issue. Advance payment required to confirm the order.
             </div>
           )}
 
