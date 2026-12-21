@@ -1029,7 +1029,7 @@ export default function BillingSoftware({
       if (type === 'Quotation' || type === 'Estimate') {
         prefix = 'ATCQ';
       } else if (type === 'Service Bill' || type === 'Service') {
-        prefix = 'ATC-SRV';
+        prefix = 'ATC-Service Bill';
       } else if (type === 'Credit Note' || type === 'Sales Return') {
         prefix = 'ATC-CN';
       } else {
@@ -2968,8 +2968,8 @@ export default function BillingSoftware({
                   if (savedDocBrandFilter === 'yantrabyte' && isInvoiceAnanta(inv)) return false;
                   if (savedDocBrandFilter === 'anantatechcare' && !isInvoiceAnanta(inv)) return false;
 
-                  if (activeTab === ('sales' as any) && (inv.doc_type === 'Service Bill' || inv.doc_type === 'Quotation' || inv.doc_type === 'Estimate' || (inv.invoice_no && (inv.invoice_no.includes('SRV'))))) return false;
-                  if (activeTab === ('services' as any) && !(inv.doc_type === 'Service Bill' || (inv.invoice_no && (inv.invoice_no.includes('SRV'))))) return false;
+                  if (activeTab === ('sales' as any) && (inv.doc_type === 'Service Bill' || inv.doc_type === 'Quotation' || inv.doc_type === 'Estimate' || (inv.invoice_no && (inv.invoice_no.includes('SRV') || inv.invoice_no.startsWith('ATC-Service Bill'))))) return false;
+                  if (activeTab === ('services' as any) && !(inv.doc_type === 'Service Bill' || (inv.invoice_no && (inv.invoice_no.includes('SRV') || inv.invoice_no.startsWith('ATC-Service Bill'))))) return false;
                   if (activeTab === 'quotations' && !isQuotationDoc(inv.doc_type)) return false;
                   if (activeTab === 'pending' && ((inv.balance_due || 0) <= 0 || !isPayableInvoiceDoc(inv.doc_type))) return false;
                   if (activeTab === 'renewals') {
