@@ -216,8 +216,7 @@ export const InvoicePdfTemplate = forwardRef<HTMLDivElement, Props>(({
                 Your One Stop for Desktop or Laptop Solutions
               </div>
               <div style={{ fontSize: '11px', color: '#475569', marginTop: '2px', lineHeight: '1.4' }}>
-                47A 1st Cross, SAI Nagar 2nd Stage, 2nd Main Rd, Vidyaranyapura Post,<br />
-                Chikkabettahalli, Bengaluru, Karnataka – 560097
+                Bangalore
               </div>
               <div style={{ 
                 fontSize: '10.5px', 
@@ -610,8 +609,12 @@ export const InvoicePdfTemplate = forwardRef<HTMLDivElement, Props>(({
                   {isAnanta ? "ANANTATECH CARE" : "YANTRABYTE SOLUTIONS"}
                 </h1>
                 <div style={{ fontSize: '12px', color: '#333333', marginTop: '3px', lineHeight: '1.35', fontWeight: '500' }}>
-                  47A 1st Cross, Sainagar 2nd Stage, Vidyaranyapura Post<br />
-                  Chikkabettahalli, Bengaluru - 560097<br />
+                  {isAnanta ? (
+                    <>Bangalore<br /></>
+                  ) : (
+                    <>47A 1st Cross, Sainagar 2nd Stage, Vidyaranyapura Post<br />
+                    Chikkabettahalli, Bengaluru - 560097<br /></>
+                  )}
                   Phone: 09986742525 | Email: {companyEmail}
                 </div>
               </div>
