@@ -265,7 +265,7 @@ export const InvoicePdfTemplate = forwardRef<HTMLDivElement, Props>(({
                 {invoice.customer_name || 'Cash'}
               </div>
               {invoice.phone && <div style={{ color: '#475569', fontSize: '11px' }}>Ph: {invoice.phone}</div>}
-              {invoice.address && <div style={{ color: '#64748b', fontSize: '10.5px', marginTop: '1px' }}>{invoice.address}</div>}
+              {!isAnanta && invoice.address && <div style={{ color: '#64748b', fontSize: '10.5px', marginTop: '1px' }}>{invoice.address}</div>}
             </div>
 
             {/* Right: Posting Date & Payment Due Date / Validity */}
@@ -667,7 +667,7 @@ export const InvoicePdfTemplate = forwardRef<HTMLDivElement, Props>(({
               </span><br />
               <strong style={{ color: primaryColor, fontSize: '16px', fontWeight: '800' }}>{invoice.customer_name || '—'}</strong><br />
               Phone: <strong>{invoice.phone || '—'}</strong> &nbsp;|&nbsp; Email: {invoice.email || '—'}<br />
-              Address: {invoice.address || '—'}
+              {!isAnanta && <>Address: {invoice.address || '—'}</>}
             </div>
           </div>
 
